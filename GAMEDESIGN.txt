@@ -1,0 +1,48 @@
+Gra rougelike plan:
+-Gra ma byc rouglike turowym dungeon crawlerem, pierwszy prototyp bedzie sie skladal z jednego poziomu paru roznych pokoi i basic przeciwnikow
+Prototyp:
+Start->Otwarta mapa z pokazanymi wszystkimi pokojami wygenerowanymi->Wybor pokoju z dostepnych z obecnego->Walka/Inny encounter w pokoju->Rinse repeat->Ostatni pokoj "boss"->Gra wygrana
+W prototypie glownie chce aby generacja pokoi oraz chodzenie z jedengo do drugiego dzialalo i sama walka turowa.
+Glowne elemnty gry(WiP):
+-Losowa generacja mapy skladajaca sie z pokoi polaczonych ze soba, jedno wyjscie.
+-W walce mozna targetowac konczyny, kazdy przeciwnik to mini zagadka jak go najoptymalniej unieszkodliwic.
+-Rozne itemy dajace buffy/bronie.
+-(moze)System insanity^TM polegajacy na wolnych debuffach gracza, utrudnia rozgrywke lub prowadzi do insta smierci jesli zignorowany(jeszcze nwm czy bedzie czy nie, jak baza bedzie zrobiona to mozna dodac)
+-Sklep lub perki cos w tym stylu co umozliwia pokonanie gry po wielu probach jak na rougelike'a przystaje.
+-Gra ogolem zamiast w terminalu bedzie 2D robiona w Godot engine
+Elementy na dodatek:
+-Animacje
+-Shadery 
+-Jakis dzwiek
+-Rozne klasy
+-Wiecej przeciwnikow/innych encounterow
+-Madrzejsi przeciwnicy (aka. nie losowe targetowanie konczyn)
+
+System walki:
+Opiera sie na turowej rozgrywce, gracz bedzie mial opcje: Atack, Block, Use item, Flee. W walce bedzie dzialal system konczyn dla przeciwnika oraz gracza, aczkolwiek beda sie zdecydowanie roznic miedzy soba.
+Konczyny nie dziela ze soba puli hp, ale calkowite pozbycie sie jednej usuwa okreslona ilosc z bazy (aka tors np. reka odcieta -> tors 1000hp - 300hp).
+Kazda bron ma swoje szanse na trafienie oraz konczyny maja swoj utrudniajacy multiplier
+Atak - opiera sie na targetowaniu konczyn (inspiracja gra "Fear and hunger"), glownie przeciwnik bedzie skladal sie z: 
+	-Glowy -  najtrudniejsza do trafienia (aka. szansa np. 10%) ale w wiekszosci walki oferuje one shota. Moze funkcjonowac jako hail-mary w niektorych sytuacjach, ale tez pozbycie sie nog u niektorych przeciwnikow gwarantuje hity.
+	-Cialo -  mniej traktowane jako konczyna ale bardziej jako base hp, najlepszy wybor do robienia obrazen
+	-Nogi -  glownie pozbycie sie ich gwarantuje dostep do glowy, w innych przypadkach zwieksza ogolem szanse trafienia
+	-Rece/Bron itp -  najszybsza metoda zmniejszenia otrzymywanych obrazen od przeciwnika, aczkolwiek nawet po pozbyciu sie broni przeciwinik ma zawsze sposob robienia dmg
+	-Inne -  bedzie zalezec od indywidualnych przeciwinikow, wykombinuje sie po drodze ^_^
+Block - gdyz gracz tez bedzie mial swoje konczyny, block bedzie pozwalal na zwiekszenie szansy na dodge lub w przypadku trafienia zredukowania otrzymanych obrazen, tez gwarantuje nie stracenie konczyn jak atak trafi nawet w przypadku gdy maja 1hp.
+Item - w pozniejszych buildach gracz bedzie mogl kupic sobie specyficzne itemy ze soba na runa, ale na razie beda to podstawowe itemy typu potki hp, bomby, trutka ...
+Flee - gracz zawsze bedzie mogl postanowic uciec z walki, ma to swoje ryzyko akcja ma swoje szanse sukcesu, porazka skutkuje zmarnowana tura. Jak gracz ucieknie automatycznie idzie do losowo polaczonego nie odwiedzonego pokoju (w przypadku braku do losowo odwiedzonego).
+Przeciwnik pozostaje w pokoju i powoduje walke jesli gracz powroci do niego (hp nie jest resetowane).
+Konczyny Gracza:
+Ze wzgledu gdyz nasz gracz nie jest specjalna sniezynka to ma swoje konczyny poza basicowa pula hp. Gracz sklada sie z:
+	Glowy - tu funkcjonuje jako gimick, niektorzy przeciwnicy moga miec atak ktory zapowiedza wczesniej albo pasujac ture albo po normalnej akcji. Wtedy moga zaatakowac glowe raczej powodujac one shota *o*
+	Cialo - raczej po prostu pula hp gracza
+	Nogi - zmniejsza dodge gracza i uniemozliwia ucieczke i tu raczej nie kompletna utrata tylko zranienie (jesli bedzie insanity to by zwiekszalo ilosc jego generacji podczas przemieszczenia po mapie, lub cos takiego nwm)
+	Rece - bedzie lewa i prawa, lewa trzyma pochodnie utrata powoduje zmniejszone szanse na trafienie przeciwnika. Prawa trzyma bron utrata powoduje stracenie obecnej broni i atak jedynie pochodnia, w przypadku wygranej oraz znalezienia nowej broni gracz moze uzywac jej w lewej rece ale, bedzie mial mniejszy dmg oraz szanse na trafienie poprzez brak pochodni
+	
+Mapa/Generacja pokoi:
+Mapa bedzie sie skladac z kwadratowych klockow polaczonych ze soba pare slepych zaufkow/specjalnych pokoi loot,npc,encounter itp. Gracz moze obecnie dowolnie poruszac sie po mapie wracac itp, timerem by bylo insanity ale to jest WiP.
+Pokoje beda rozdzielone po siatce i odlamywac sie od glownej sciezki prowadzacej do bossa/exit. Rodzaje beda to puste,loot,enemy,shop,boss,buff,...WiP.
+
+Elementy rougelike:
+Aby ten rougelike byl rougelikem gracz musi cos dostawac po porazce, tutaj mysle ze to moga byc dusze przeciwnikow ktore beda mogly zostac uzyte na skill tree do zwiekszenia hp,dmg lub np. uniemmoliwenie utraty reki. Skille z dusz sa permamente.
+Dalbym rowniez druga walute jakies pieniadze ktore gracz bedzie mogl wydac na lepszy gear lub itemy przed rozpoczeciem.
