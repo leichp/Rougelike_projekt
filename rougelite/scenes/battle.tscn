@@ -1,0 +1,26 @@
+[gd_scene format=3 uid="uid://dmexycvd0ycfp"]
+
+[ext_resource type="Script" uid="uid://bj4fgvcrrdip1" path="res://scenes/battle.gd" id="1_dn72j"]
+
+[node name="Battle" type="Control" unique_id=680234270]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_dn72j")
+
+[node name="EnemyHP" type="Label" parent="." unique_id=453294848]
+layout_mode = 0
+offset_left = 363.0
+offset_top = 185.0
+offset_right = 403.0
+offset_bottom = 208.0
+
+[node name="AttackButton" type="Button" parent="." unique_id=272548427]
+layout_mode = 0
+offset_left = 323.0
+offset_top = 283.0
+offset_right = 446.0
+offset_bottom = 348.0
