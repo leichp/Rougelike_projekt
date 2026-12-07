@@ -1,0 +1,29 @@
+[gd_scene format=3 uid="uid://ce4tnhkt1xwdj"]
+
+[node name="Combat" type="Control" unique_id=400847234]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="AttackButton" type="Button" parent="." unique_id=875722812]
+layout_mode = 0
+offset_right = 8.0
+offset_bottom = 8.0
+
+[node name="DefendButton" type="Button" parent="." unique_id=1885213219]
+layout_mode = 0
+offset_right = 8.0
+offset_bottom = 8.0
+
+[node name="Button3" type="Button" parent="." unique_id=1843875105]
+layout_mode = 0
+offset_right = 8.0
+offset_bottom = 8.0
+
+[node name="Button4" type="Button" parent="." unique_id=626584271]
+layout_mode = 0
+offset_right = 8.0
+offset_bottom = 8.0
