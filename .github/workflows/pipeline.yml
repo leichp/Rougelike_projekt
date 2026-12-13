@@ -1,4 +1,4 @@
-name: Roguelike Pipeline
+name: Roguelite Pipeline
 
 on:
   push:
@@ -12,6 +12,10 @@ jobs:
   test-and-build:
     runs-on: ubuntu-latest
     timeout-minutes: 15
+
+    defaults:
+      run:
+        working-directory: rougelite
 
     steps:
       - name: Checkout repository
@@ -32,16 +36,17 @@ jobs:
           godot --headless -d
           -s addons/gut/gut_cmdln.gd
           -gdir=res://tests
+          -ginclude_subdirs
           -gexit
 
       - name: Build game
         run: |
           mkdir -p build
-          godot --headless --export-release "Windows Desktop" build/Roguelike.exe
+          godot --headless --export-release "Windows Desktop" build/Rougelite.exe
 
       - name: Upload game
         uses: actions/upload-artifact@v4
         with:
-          name: Roguelike-Windows
-          path: build/
+          name: Rougelite-Windows
+          path: rougelite/build/
           if-no-files-found: error
