@@ -1,0 +1,47 @@
+name: Roguelike Pipeline
+
+on:
+  push:
+    branches:
+      - "**"
+    tags:
+      - "v*"
+  workflow_dispatch:
+
+jobs:
+  test-and-build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Godot
+        uses: chickensoft-games/setup-godot@v2
+        with:
+          version: 4.7.2
+          use-dotnet: false
+          include-templates: true
+
+      - name: Import project
+        run: godot --headless --editor --import
+
+      - name: Run unit tests
+        run: >
+          godot --headless -d
+          -s addons/gut/gut_cmdln.gd
+          -gdir=res://tests
+          -gexit
+
+      - name: Build game
+        run: |
+          mkdir -p build
+          godot --headless --export-release "Windows Desktop" build/Roguelike.exe
+
+      - name: Upload game
+        uses: actions/upload-artifact@v4
+        with:
+          name: Roguelike-Windows
+          path: build/
+          if-no-files-found: error

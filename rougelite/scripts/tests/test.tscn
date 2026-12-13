@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://do4w11dbcrb1k"]
 
-[ext_resource type="Script" uid="uid://c8w5fau47mqpg" path="res://scripts/test/test.gd" id="1_y6f3t"]
+[ext_resource type="Script" uid="uid://c8w5fau47mqpg" path="res://scripts/tests/test.gd" id="1_vlg26"]
 
 [node name="Test" type="Control" unique_id=1281245609]
 layout_mode = 3
@@ -9,4 +9,4 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-script = ExtResource("1_y6f3t")
+script = ExtResource("1_vlg26")
