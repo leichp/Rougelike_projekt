@@ -103,3 +103,76 @@ Po ukończeniu podstawowych mechanik planowane lub rozważane są:
 
 - **Silnik gry:** Godot Engine
 - **Grafika:** 2D
+
+## Wymagania techniczne
+
+- Godot Engine 4.7.2
+- GDScript
+- GUT 9.7.1
+- Windows 64-bit (platforma docelowa)
+
+## Uruchamianie projektu
+
+1. Otworzyć katalog `rougelite` w Godot Engine.
+2. Uruchomić projekt klawiszem F5.
+
+## Budowanie projektu
+
+Z katalogu `rougelite`, po zainstalowaniu szablonów eksportu:
+
+```bash
+mkdir -p build
+godot --headless --editor --import
+godot --headless --export-release "Windows Desktop" build/Rougelite.exe
+```
+
+## Uruchamianie testów
+
+Z katalogu `rougelite`, po zaimportowaniu projektu:
+
+```bash
+godot --headless -d -s addons/gut/gut_cmdln.gd -gdir=res://scripts/tests -ginclude_subdirs -gexit
+```
+
+## Uruchamianie gotowego wydania
+
+Pobrać archiwum ZIP z zakładki Releases na GitHubie,
+rozpakować wszystkie pliki i uruchomić Rougelite.exe.
+
+## CI/CD
+
+GitHub Actions automatycznie wykonuje testy i buduje
+projekt po każdym pushu do gałęzi main.
+
+Dodanie tagu w formacie vX.Y.Z powoduje również
+automatyczne opublikowanie wydania gry.
+
+## Diagram klas
+
+```mermaid
+classDiagram
+    Character --> "0..*" BodyPart : zawiera
+
+    class Character {
+        +String character_name
+        +int attack_damage
+        +Array body_parts
+        +add_body_part(part)
+        +get_body_part(part_name)
+        +take_damage(part_name, amount)
+        +attack(target, part_name)
+        +is_alive() bool
+        +get_available_targets() Array
+    }
+
+    class BodyPart {
+        +String part_name
+        +int max_hp
+        +int hp
+        +bool is_vital
+        +take_damage(amount)
+        +heal(amount)
+        +is_destroyed() bool
+    }
+```
+
