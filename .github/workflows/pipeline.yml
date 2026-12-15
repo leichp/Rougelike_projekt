@@ -56,19 +56,29 @@ jobs:
           
       - name: Create ZIP package
         run: |
-          mkdir -p package/build
-          mkdir -p package/source
+          PROJECT="$GITHUB_WORKSPACE/rougelite"
+          PACKAGE="$PROJECT/package"
 
-          cp -r build/. package/build/
+          mkdir -p "$PACKAGE/build"
+          mkdir -p "$PACKAGE/source"
 
-          git archive HEAD:rougelite | tar -x -C package/source
+          cp -r "$PROJECT/build/." "$PACKAGE/build/"
 
-          cp ../README.md package/
+          rsync -av \
+            --exclude='.git/' \
+            --exclude='.godot/' \
+            --exclude='build/' \
+            --exclude='package/' \
+            --exclude='*.zip' \
+            "$PROJECT/" "$PACKAGE/source/"
 
-          cd package
+          cp "$GITHUB_WORKSPACE/README.md" "$PACKAGE/"
+
           echo "Source files:"
-          ls -la package/source
-          zip -r "../Rougelite-${GITHUB_REF_NAME}-Windows.zip" .
+          ls -la "$PACKAGE/source"
+
+          cd "$PACKAGE"
+          zip -r "$PROJECT/Rougelite-${GITHUB_REF_NAME}-Windows.zip" .
 
       - name: Publish GitHub Release
         if: startsWith(github.ref, 'refs/tags/')
