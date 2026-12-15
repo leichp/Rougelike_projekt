@@ -51,13 +51,21 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: Rougelite-Windows
-          path: rougelite
+          path: rougelite/build
           if-no-files-found: error
           
-      - name: Create release package
-        if: startsWith(github.ref, 'refs/tags/')
+      - name: Create ZIP package
         run: |
-          cd build
+          mkdir -p package/build
+          mkdir -p package/source
+
+          cp -r build/. package/build/
+
+          git archive HEAD:rougelite | tar -x -C package/source
+
+          cp ../README.md package/
+
+          cd package
           zip -r "../Rougelite-${GITHUB_REF_NAME}-Windows.zip" .
 
       - name: Publish GitHub Release
