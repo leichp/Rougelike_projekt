@@ -51,7 +51,7 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: Rougelite-Windows
-          path: rougelite/build/
+          path: rougelite
           if-no-files-found: error
           
       - name: Create release package
