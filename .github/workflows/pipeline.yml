@@ -66,6 +66,8 @@ jobs:
           cp ../README.md package/
 
           cd package
+          echo "Source files:"
+          ls -la package/source
           zip -r "../Rougelite-${GITHUB_REF_NAME}-Windows.zip" .
 
       - name: Publish GitHub Release
