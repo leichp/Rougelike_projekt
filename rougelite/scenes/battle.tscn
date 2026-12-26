@@ -18,14 +18,14 @@ offset_top = 173.0
 offset_right = 596.0
 offset_bottom = 219.0
 
-[node name="AttackButton" type="Button" parent="." unique_id=272548427]
+[node name="AttackButton1" type="Button" parent="." unique_id=272548427]
 layout_mode = 0
 offset_left = 486.0
 offset_top = 306.0
 offset_right = 609.0
 offset_bottom = 371.0
 
-[node name="AttackLabel" type="Label" parent="AttackButton" unique_id=319059033]
+[node name="AttackLabel" type="Label" parent="AttackButton1" unique_id=319059033]
 layout_mode = 0
 offset_left = 6.0
 offset_top = 12.0

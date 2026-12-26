@@ -1,0 +1,64 @@
+[gd_scene format=3 uid="uid://cjoj2vp3sayoc"]
+
+[ext_resource type="Script" uid="uid://3yncy8qhy6b6" path="res://scenes/combat_scene.gd" id="1_gc2ly"]
+
+[node name="CombatScene" type="Control" unique_id=2140098790]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_gc2ly")
+
+[node name="CurrentBodyPartLabel" type="Label" parent="." unique_id=1106988091]
+layout_mode = 0
+offset_left = 320.0
+offset_top = 504.0
+offset_right = 510.0
+offset_bottom = 603.0
+text = "Current Body Part: "
+
+[node name="AttackButton" type="Button" parent="." unique_id=399338323]
+layout_mode = 0
+offset_top = 472.0
+offset_right = 299.0
+offset_bottom = 644.0
+text = "Attack"
+
+[node name="CurrentBodyPartHpLabel" type="Label" parent="." unique_id=139245180]
+layout_mode = 0
+offset_left = 320.0
+offset_top = 560.0
+offset_right = 495.0
+offset_bottom = 583.0
+text = "Current Body Part Hp: "
+
+[node name="NextBodyPart" type="Button" parent="." unique_id=1829754206]
+layout_mode = 0
+offset_left = 512.0
+offset_top = 576.0
+offset_right = 576.0
+offset_bottom = 640.0
+text = "->"
+
+[node name="GameState" type="Label" parent="." unique_id=1699786220]
+layout_mode = 0
+offset_left = 552.0
+offset_top = 256.0
+offset_right = 664.0
+offset_bottom = 320.0
+
+[node name="TurnNumber" type="Label" parent="." unique_id=1777891589]
+layout_mode = 0
+offset_left = 1088.0
+offset_top = 40.0
+offset_right = 1128.0
+offset_bottom = 63.0
+
+[node name="PlayerBodyPartAndHp" type="Label" parent="." unique_id=106801983]
+layout_mode = 0
+offset_left = 832.0
+offset_top = 512.0
+offset_right = 896.0
+offset_bottom = 576.0
